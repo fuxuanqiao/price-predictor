@@ -151,10 +151,10 @@ if ok:
     r = build_row(yuanjia, guapai, chengse, jiyu, "是", yijia)
     scenarios.append(("课程教材", float(model.predict(r)[0])))
 
-    r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "否")
-    scenarios.append(("不议价", float(model.predict(r)[0])))
     r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "是")
     scenarios.append(("可议价", float(model.predict(r)[0])))
+    r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "否")
+    scenarios.append(("不议价", float(model.predict(r)[0])))
 
     r = build_row(yuanjia, guapai, 0.50, jiyu, jiaocai, yijia)
     scenarios.append(("成色更好", float(model.predict(r)[0])))
