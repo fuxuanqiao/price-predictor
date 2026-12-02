@@ -156,7 +156,7 @@ if ok:
     r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "否")
     scenarios.append(("不议价", float(model.predict(r)[0])))
 
-    r = build_row(yuanjia, guapai, 0.75, jiyu, jiaocai, yijia)
+    r = build_row(yuanjia, guapai, 0.55, jiyu, jiaocai, yijia)
     scenarios.append(("成色更好", float(model.predict(r)[0])))
     r = build_row(yuanjia, guapai, 0.95, jiyu, jiaocai, yijia)
     scenarios.append(("成色更差", float(model.predict(r)[0])))
