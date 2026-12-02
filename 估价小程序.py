@@ -22,7 +22,8 @@ with st.form("估价表单"):
     with col1:
         yuanjia = st.number_input("物品原价（元）", min_value=0.0, value=100.0, step=10.0)
         guapai = st.number_input("挂牌价（元）", min_value=0.0, value=80.0, step=10.0)
-    chengse = st.slider("成色评分 (0.5-1.0)", min_value=0.5, max_value=1.0, value=0.9, step=0.05)
+    chengse_raw = st.slider("成色评分（0.5–1.0）", min_value=0.5, max_value=1.0, value=0.9, step=0.05)
+chengse = 1.5 - chengse_raw
     with col2:
         jiyu = st.selectbox("卖家是否急于出手", ["否", "是"])
         jiaocai = st.selectbox("是否课程指定教材", ["否", "是"])
