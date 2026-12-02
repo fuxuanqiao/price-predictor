@@ -155,10 +155,10 @@ if ok:
     r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "否")
     scenarios.append(("不议价", float(model.predict(r)[0])))
 
-    r = build_row(yuanjia, guapai, 3, jiyu, jiaocai, yijia)
-    scenarios.append(("成色差(3分)", float(model.predict(r)[0])))
-    r = build_row(yuanjia, guapai, 10, jiyu, jiaocai, yijia)
-    scenarios.append(("成色好(10分)", float(model.predict(r)[0])))
+    r = build_row(yuanjia, guapai, 0.5, jiyu, jiaocai, yijia)
+    scenarios.append(("成色差(0.5分)", float(model.predict(r)[0])))
+    r = build_row(yuanjia, guapai, 1.0, jiyu, jiaocai, yijia)
+    scenarios.append(("成色好(1.0分)", float(model.predict(r)[0])))
 
     df_sc = pd.DataFrame(scenarios, columns=["情景", "建议价"])
     df_sc["与当前差值"] = df_sc["建议价"] - base_pred
