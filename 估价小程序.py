@@ -22,7 +22,7 @@ with st.form("估价表单"):
     with col1:
         yuanjia = st.number_input("物品原价（元）", min_value=0.0, value=100.0, step=10.0)
         guapai = st.number_input("挂牌价（元）", min_value=0.0, value=80.0, step=10.0)
-    chengse = st.slider("成色评分 (0.5-1.0)", min_value=0.5, max_value=1.0, value=0.85, step=0.05)
+    chengse = st.slider("成色评分 (0.5-1.0)", min_value=0.5, max_value=1.0, value=0.9, step=0.05)
     with col2:
         jiyu = st.selectbox("卖家是否急于出手", ["否", "是"])
         jiaocai = st.selectbox("是否课程指定教材", ["否", "是"])
@@ -155,10 +155,10 @@ if ok:
     r = build_row(yuanjia, guapai, chengse, jiyu, jiaocai, "否")
     scenarios.append(("不议价", float(model.predict(r)[0])))
 
-    r = build_row(yuanjia, guapai, 0.5, jiyu, jiaocai, yijia)
-    scenarios.append(("成色差(0.5分)", float(model.predict(r)[0])))
-    r = build_row(yuanjia, guapai, 1.0, jiyu, jiaocai, yijia)
-    scenarios.append(("成色好(1.0分)", float(model.predict(r)[0])))
+    r = build_row(yuanjia, guapai, 0.80, jiyu, jiaocai, yijia)
+    scenarios.append(("成色差(8成新)", float(model.predict(r)[0])))
+    r = build_row(yuanjia, guapai, 0.95, jiyu, jiaocai, yijia)
+    scenarios.append(("成色好(95新)", float(model.predict(r)[0])))
 
     df_sc = pd.DataFrame(scenarios, columns=["情景", "建议价"])
     df_sc["与当前差值"] = df_sc["建议价"] - base_pred
