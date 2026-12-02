@@ -4,6 +4,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
+from datetime import date
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = joblib.load(os.path.join(BASE_DIR, "model.pkl"))
@@ -92,6 +93,44 @@ if ok:
         st.info(f"💡 你的挂牌价 {guapai:.2f} 元低于保守价 {low:.2f} 元，可能卖便宜了。")
     else:
         st.success("✅ 你的挂牌价落在合理区间内。")
+            # ========== 季节性建议 ==========
+    st.markdown("---")
+    st.markdown("### 📅 季节性价格建议")
+    
+    _month = date.today().month
+    
+    if _month in (2, 3, 9, 10):
+        st.success(
+            f"**当前是开学季（{_month}月）——建议现在出手**\n\n"
+            "开学前后教材和日用品需求旺盛，成交价通常比平时高 10%~15%。\n\n"
+            "👉 建议直接按**理想价**挂出，成交速度也会更快。"
+        )
+    elif _month in (5, 6, 7):
+        st.warning(
+            f"**当前是毕业季（{_month}月）——建议现在出手，但别等太久**\n\n"
+            "毕业生离校集中抛售，市场上同类物品变多，价格会被压低。\n\n"
+            "👉 建议按**建议价**挂出，挂 1 周没成交就降到保守价，别拖到暑假。"
+        )
+    elif _month in (8,):
+        st.error(
+            "**当前是暑假淡季（8月）——建议再等等**\n\n"
+            "学生不在校，买家极少，这个月成交率最低，价格也被压到全年低点。\n\n"
+            "👉 如果不急，**建议等到 9 月开学再出手**，价格通常能高出 15% 左右。"
+        )
+    elif _month in (11, 12, 1):
+        st.info(
+            f"**当前是期末/寒假前后（{_month}月）——可以出手，但别太急**\n\n"
+            "需求平稳，教材类物品在期末复习阶段有一定需求。\n\n"
+            "👉 建议按**建议价**挂出，耐心等 1~2 周。"
+        )
+    else:
+        st.info(
+            f"**当前是常规季（{_month}月）——正常出手即可**\n\n"
+            "市场供需平稳，没有明显的季节性波动。\n\n"
+            "👉 按**建议价**挂出，成交概率最高。"
+        )
+    
+    st.caption("📊 季节价格差异参考：开学季 +15% | 毕业季 -5% | 暑假淡季 -15% | 期末季 持平")
 
     st.divider()
 
